@@ -55,10 +55,6 @@ jobs:
         run: make ci
         if: matrix.coverage == false
 
-      - name: Run Phan static analysis
-        run: make install composer-phan
-        if: matrix.coverage == true
-
       - name: Run tests with coverage
         run: make ci-coverage
         if: matrix.coverage == true
@@ -71,4 +67,8 @@ jobs:
           # build/coverage/ (see build/docker-compose-ci.yml), NOT at the
           # repo root.
           files: build/coverage/php/coverage.xml
+        if: matrix.coverage == true
+
+      - name: Run Phan static analysis
+        run: make composer-phan
         if: matrix.coverage == true
